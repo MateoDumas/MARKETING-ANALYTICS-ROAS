@@ -1,6 +1,6 @@
 # Marketing Analytics & Campaign Performance
 
-> Proyecto profesional de **Marketing Analytics** que simula el trabajo end-to-end de un Data Analyst evaluando la eficiencia de 4 canales de adquisición durante 12 meses.
+> End-to-end **Marketing Analytics** project simulating a Data Analyst evaluating 4 acquisition channels over 12 months to drive budget decisions.
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)
 ![Pandas](https://img.shields.io/badge/Pandas-2.2-150458?logo=pandas)
@@ -11,25 +11,25 @@
 
 ## 1. Business Problem
 
-Una empresa e-commerce invierte presupuesto en **Google Ads, Meta Ads, TikTok Ads y Email Marketing** y necesita responder:
+An e-commerce company invests in **Google Ads, Meta Ads, TikTok Ads, and Email Marketing** and needs to answer:
 
-| Pregunta de negocio |
+| Business Question |
 |---|
-| ¿Qué canal genera mayor **revenue**? |
-| ¿Qué canal tiene el mejor **ROAS**? |
-| ¿Dónde se desperdicia **presupuesto**? |
-| ¿Qué campañas **convierten** mejor? |
-| ¿Cuánto cuesta adquirir un **cliente (CAC)**? |
-| ¿Qué campañas **escalar**, **optimizar** o **detener**? |
+| Which channel drives the highest **revenue**? |
+| Which channel has the best **ROAS**? |
+| Where is **budget being wasted**? |
+| Which campaigns **convert** best? |
+| What does it cost to acquire a **customer (CAC)**? |
+| Which campaigns should be **scaled, optimized, or stopped**? |
 
 ---
 
-## 2. Arquitectura del Proyecto
+## 2. Project Structure
 
 ```
 MARKETING ANALYTICS & ROAS/
 ├── data/
-│   ├── raw/               # 6 CSVs generados (12 meses)
+│   ├── raw/               # 6 generated CSVs (12 months)
 │   │   ├── campaigns.csv
 │   │   ├── ad_spend.csv
 │   │   ├── traffic.csv
@@ -46,10 +46,10 @@ MARKETING ANALYTICS & ROAS/
 │   ├── 02_data_processing.ipynb
 │   └── 03_eda_analysis.ipynb
 ├── reports/
-│   ├── figures/           # Exports Matplotlib/Seaborn
+│   ├── figures/           # Matplotlib/Seaborn exports
 │   └── insights_report.md
 ├── dashboard/
-│   ├── app.py             # Plotly Dash interactivo
+│   ├── app.py             # Interactive Plotly Dash
 │   └── assets/style.css
 ├── src/
 │   ├── generate_data.py
@@ -62,153 +62,153 @@ MARKETING ANALYTICS & ROAS/
 
 ## 3. Datasets
 
-| Archivo | Grano | Filas ~ | Descripción |
+| File | Grain | Rows ~ | Description |
 |---|---|---|---|
-| `campaigns.csv` | campaña | 32 | Catálogo de campañas: canal, objetivo, presupuesto, región, fechas |
-| `ad_spend.csv` | campaña x día | ~11 700 | Gasto diario, impresiones, clicks |
-| `traffic.csv` | campaña x día x dispositivo | ~27 000 | Sesiones, usuarios, bounce rate, duración |
-| `conversions.csv` | conversión | ~18 000 | Eventos de conversión (purchase / signup / lead) |
-| `customers.csv` | cliente | ~4 500 | Clientes únicos: canal adquisición, segmento, región, LTV |
-| `revenue.csv` | orden | ~14 000 | Órdenes con revenue, profit, producto |
+| `campaigns.csv` | campaign | 32 | Campaign catalog: channel, objective, budget, region, dates |
+| `ad_spend.csv` | campaign x day | ~8,500 | Daily spend, impressions, clicks |
+| `traffic.csv` | campaign x day x device | ~25,000 | Sessions, users, bounce rate, duration |
+| `conversions.csv` | conversion | ~18,000 | Conversion events (purchase / signup / lead) |
+| `customers.csv` | customer | ~4,600 | Unique customers: acquisition channel, segment, region, LTV |
+| `revenue.csv` | order | ~13,000 | Orders with revenue, cost, profit, product category |
 
-Periodo cubierto: **2024-01-01 → 2024-12-31** (12 meses completos) con estacionalidad realista (picos en Black Friday, Cyber Monday, Navidad).
+Period: **2024-01-01 → 2024-12-31** (full 12 months) with realistic seasonality (Black Friday / Cyber Monday / Christmas peaks).
 
 ---
 
-## 4. Definición de KPIs
+## 4. KPI Definitions
 
-| KPI | Fórmula | Interpretación | Benchmark interno |
+| KPI | Formula | Interpretation | Internal Benchmark |
 |---|---|---|---|
-| **Impressions** | `SUM(impressions)` | Veces que se mostró el anuncio | — |
-| **Clicks** | `SUM(clicks)` | Clicks totales sobre anuncios | — |
-| **CTR** | `Clicks / Impressions` | Capacidad del creativo para atraer atención | >1.5% bueno |
-| **CPC** | `Spend / Clicks` | Costo por cada click | < $0.80 bueno |
-| **Conversions** | `COUNT(conversions)` | Acciones valiosas completadas | — |
-| **Conversion Rate (CVR)** | `Conversions / Clicks` | % de clicks que convierten | >3% bueno |
-| **CPA** | `Spend / Conversions` | Costo por adquisición (conversión) | < $18 bueno |
-| **CAC** | `Spend / New Customers` | Costo por cliente nuevo adquirido | < $35 bueno |
-| **Revenue** | `SUM(revenue)` | Ingresos atribuidos a marketing | — |
-| **ROAS** | `Revenue / Spend` | Retorno por cada $1 invertido | >3.0 rentable |
-| **Profit** | `Revenue - Spend` | Ganancia neta de marketing | >0 positivo |
-| **Profit Margin** | `Profit / Revenue` | Margen sobre ingresos | >40% saludable |
+| **Impressions** | `SUM(impressions)` | Times the ad was shown | — |
+| **Clicks** | `SUM(clicks)` | Total clicks on ads | — |
+| **CTR** | `Clicks / Impressions` | Creative ability to attract attention | >1.5% good |
+| **CPC** | `Spend / Clicks` | Cost per click | < $0.80 good |
+| **Conversions** | `COUNT(conversions)` | Valuable actions completed | — |
+| **Conversion Rate (CVR)** | `Conversions / Clicks` | % of clicks that convert | >3% good |
+| **CPA** | `Spend / Conversions` | Cost per acquisition (conversion) | < $18 good |
+| **CAC** | `Spend / New Customers` | Cost per newly acquired customer | < $35 good |
+| **Revenue** | `SUM(revenue)` | Marketing-attributed revenue | — |
+| **ROAS** | `Revenue / Spend` | Return per $1 invested | >3.0 profitable |
+| **Profit** | `Revenue - Spend` | Net marketing profit | >0 positive |
+| **Profit Margin** | `Profit / Revenue` | Margin on revenue | >40% healthy |
 
-> **Aclaración:** `CPA` usa *conversiones* (incluye leads/signups), `CAC` usa *clientes nuevos únicos*. ROAS>3 indica que por cada $1 se generan $3.
+> **Note:** `CPA` uses *conversions* (incl. leads/signups), `CAC` uses *unique new customers*. ROAS >3 means $3 returned per $1 spent.
 
 ---
 
 ## 5. Data Processing
 
-Tecnologías: `pandas`, `numpy`, `merge`, `groupby`, `pivot_table`, `melt`, `cut/qcut`.
+Stack: `pandas`, `numpy`, `merge`, `groupby`, `pivot_table`, `melt`, `cut/qcut`.
 
 ### Pipeline
-1. **Cleaning:** tipado de fechas, deduplicación, tratamiento de nulos (imputación mediana por canal), capping de outliers (IQR).
-2. **Transformation:** cálculo de KPIs derivados (CTR, CPC, CPA, ROAS), normalización de nombres de canal, creación de `funnel_stage`.
-3. **Integration:** `merge` de los 6 CSVs en `marketing_master` a nivel campaña-día-canal.
-4. **Aggregation:** `groupby` + `pivot_table` para vistas por canal, campaña, mes, región, segmento y dispositivo.
-5. **Documentación:** cada decisión está comentada en `notebooks/02_data_processing.ipynb` y `src/processing.py`.
+1. **Cleaning:** date typing, deduplication, null handling (median imputation per channel), outlier capping (IQR per channel).
+2. **Transformation:** derived KPIs (CTR, CPC, CPA, ROAS), channel name normalization, funnel stage creation.
+3. **Integration:** `merge` of 6 CSVs into `marketing_master` at campaign-day-channel grain.
+4. **Aggregation:** `groupby` + `pivot_table` for views by channel, campaign, month, region, segment, device.
+5. **Documentation:** every decision is commented in `notebooks/02_data_processing.ipynb` and `src/processing.py`.
 
 ---
 
-## 6. Análisis
+## 6. Analysis
 
-Dimensiones comparadas:
-- **Canal** (Google / Meta / TikTok / Email)
-- **Campaña** (32 campañas tipificadas por funnel)
-- **Tiempo** (mensual, trimestral, WoW)
-- **Región** (North America, Europe, LATAM, APAC)
-- **Segmento** (New, Returning, High-Value, At-Risk)
-- **Dispositivo** (Mobile, Desktop, Tablet)
+Dimensions compared:
+- **Channel** (Google / Meta / TikTok / Email)
+- **Campaign** (32 campaigns by funnel stage)
+- **Time** (monthly, quarterly, WoW)
+- **Region** (North America, Europe, LATAM, APAC)
+- **Segment** (New, Returning, High-Value, At-Risk)
+- **Device** (Mobile, Desktop, Tablet)
 
-Tendencias identificadas: estacionalidad Q4, fatiga creativa, divergencia Mobile vs Desktop.
+Trends found: Q4 seasonality, creative fatigue, Mobile vs Desktop divergence.
 
 ---
 
-## 7. Visualización
+## 7. Visualization
 
-| Librería | Uso |
+| Library | Usage |
 |---|---|
-| **Matplotlib + Seaborn** | Análisis exploratorio estático (reports/figures) |
-| **Plotly** | Dashboard interactivo con filtros |
+| **Matplotlib + Seaborn** | Static exploratory analysis (`reports/figures`) |
+| **Plotly** | Interactive dashboard with filters |
 
-Gráficos incluidos: barras apiladas, líneas temporales, heatmaps, treemaps, scatter ROAS vs Spend, funnel, Pareto de campañas.
+Charts: stacked bars, time series, heatmaps, treemaps, ROAS vs Spend scatter, funnel, campaign Pareto.
 
 ---
 
 ## 8. Dashboard — Marketing Overview
 
-Ejecutar:
+Run:
 
 ```bash
 py dashboard/app.py
-# abre http://127.0.0.1:8050
+# open http://127.0.0.1:8050
 ```
 
-**KPIs header:** Total Spend · Revenue · Conversions · CPA · ROAS · Profit
+**Header KPIs:** Total Spend · Revenue · Conversions · CPA · ROAS · Profit
 
-**Gráficos:**
+**Charts:**
 - Spend by Channel (donut)
 - Revenue by Channel (bar)
-- ROAS by Channel (bar con benchmark 3.0)
+- ROAS by Channel (bar with 3.0 benchmark)
 - Conversion Rate by Channel
-- Campaign Performance (scatter burbujas)
-- Monthly Trends (línea dual Spend/Revenue + ROAS)
-- Regional Performance (choropleth / bar)
-- Filtros: Rango de fechas · Canal · Región · Dispositivo
+- Campaign Performance (bubble scatter)
+- Monthly Trends (dual Spend/Revenue + ROAS line)
+- Regional Performance (bar)
+- Filters: Date range · Channel · Region · Device
 
 ---
 
 ## 9. Business Analysis — 8 Insights
 
-Ver `reports/insights_report.md` para el detalle completo con formato *What / Why / Action*.
+See `reports/insights_report.md` for full detail in *What / Why / Action* format.
 
-Resumen: Email domina eficiencia (ROAS 6.8), TikTok desperdicia 38% del budget con CTR alto pero CVR bajo, Google Search es el motor de revenue, hay sobreinversión en LATAM-Mobile-TikTok, etc.
+TL;DR: Email dominates efficiency (ROAS 21.2), TikTok wastes 23% of budget with high CTR but collapsed CVR, Google Search is the paid revenue engine, LATAM-Mobile-TikTok is structurally unprofitable, etc.
 
 ---
 
-## 10. Ranking Final de Campañas
+## 10. Final Campaign Ranking
 
-| Decisión | Criterio |
+| Decision | Criterion |
 |---|---|
-| **Scale** | ROAS ≥4.0, CVR ≥3.5%, Profit alto, tendencia estable/creciente |
-| **Optimize** | ROAS 2.0–4.0 con CTR o CVR mejorable, CPA cerca del umbral |
-| **Monitor** | Campañas nuevas (<45 días) o estacionales, datos insuficientes |
-| **Stop** | ROAS <1.5, CPA >$30, tendencia decreciente 2+ meses |
+| **Scale** | ROAS ≥4.0 (Email) / ≥1.6 (paid), CVR ≥1.2%, high profit, stable trend |
+| **Optimize** | ROAS 0.9–1.6 with fixable CTR/CVR, CPA near threshold |
+| **Monitor** | New (<90 days) or seasonal campaigns, insufficient data |
+| **Stop** | ROAS <0.7, CPA >$90, CVR <0.6%, declining 2+ months |
 
-Ver tabla completa en `reports/insights_report.md`.
+Full table in `reports/insights_report.md`.
 
 ---
 
-## 11. Cómo Reproducir
+## 11. How to Reproduce
 
 ```bash
-# 1. Instalar dependencias
+# 1. Install dependencies
 py -m pip install -r requirements.txt
 
-# 2. Generar datos (opcional, ya incluidos en data/raw)
+# 2. Generate data (optional, already in data/raw)
 py src/generate_data.py
 
-# 3. Procesar y generar KPIs
+# 3. Process and build KPIs
 py src/processing.py
 
-# 4. Generar figuras estáticas
+# 4. Generate static figures
 py src/visuals.py
 
-# 5. Lanzar dashboard
+# 5. Launch dashboard
 py dashboard/app.py
 ```
 
 ---
 
-## 12. Decisiones Documentadas
+## 12. Key Design Decisions
 
-| Decisión | Justificación |
+| Decision | Rationale |
 |---|---|
-| Excluir ML | Foco en analytics descriptivo/diagnóstico para decisiones directas |
-| Atribución last-click | Simplicidad y estándar en e-commerce sin multi-touch data |
-| Ventana 12 meses | Captura estacionalidad completa y compara YoY |
-| Outliers por IQR por canal | Cada canal tiene escala distinta; capping global distorsionaría Email |
-| CAC separado de CPA | Leads ≠ clientes; mezclarlos infla eficiencia aparente |
+| No ML | Focus on descriptive/diagnostic analytics for direct decisions |
+| Last-click attribution | Simplicity and e-commerce standard without multi-touch data |
+| 12-month window | Captures full seasonality and enables YoY comparison |
+| IQR outlier capping per channel | Each channel has different scale; global capping would distort Email |
+| CAC separate from CPA | Leads ≠ customers; blending inflates apparent efficiency |
 
 ---
 
-*Autor: Data Analytics Portfolio — 2024 · Stack: Python, Pandas, Plotly Dash*
+*Author: Data Analytics Portfolio — 2024 · Stack: Python, Pandas, Plotly Dash*

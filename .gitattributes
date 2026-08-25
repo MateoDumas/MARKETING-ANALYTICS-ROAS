@@ -1,0 +1,6 @@
+# Ensure GitHub Linguist counts Python correctly — data/reports are not code
+data/** linguist-vendored
+reports/figures/** linguist-vendored
+*.csv linguist-vendored
+*.png linguist-vendored
+*.jpg linguist-vendored
