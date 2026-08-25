@@ -1,0 +1,33 @@
+campaign_id,channel,campaign_name,objective,budget_total,start_date,end_date,region,status
+GGL-01,Google Ads,Search - Brand Core,Acquisition,42000,2024-01-01,2024-12-31,North America,Active
+GGL-02,Google Ads,Search - Non-Brand High Intent,Acquisition,38000,2024-01-01,2024-12-31,North America,Active
+GGL-03,Google Ads,Search - Competitor Keywords,Acquisition,18000,2024-03-01,2024-12-31,Europe,Active
+GGL-04,Google Ads,PMax - Ecommerce Best Sellers,Acquisition,30000,2024-02-01,2024-12-31,North America,Active
+GGL-05,Google Ads,Display - Retargeting Pool,Retargeting,15000,2024-01-15,2024-12-31,Europe,Active
+GGL-06,Google Ads,YouTube - Prospecting Video,Brand Awareness,12000,2024-04-01,2024-09-30,LATAM,Completed
+GGL-07,Google Ads,Search - LATAM Expansion,Acquisition,10000,2024-06-01,2024-12-31,LATAM,Active
+GGL-08,Google Ads,Display - Broad Awareness,Brand Awareness,9000,2024-01-01,2024-05-31,APAC,Paused
+MET-01,Meta Ads,Prospecting - Lookalike 1%,Acquisition,35000,2024-01-01,2024-12-31,North America,Active
+MET-02,Meta Ads,Retargeting - ViewContent 30d,Retargeting,22000,2024-01-01,2024-12-31,North America,Active
+MET-03,Meta Ads,Advantage+ Shopping,Acquisition,28000,2024-02-15,2024-12-31,Europe,Active
+MET-04,Meta Ads,Broad - Interest Stack,Acquisition,14000,2024-03-01,2024-08-31,LATAM,Paused
+MET-05,Meta Ads,Reels - Creative Test v2,Brand Awareness,11000,2024-05-01,2024-12-31,APAC,Active
+MET-06,Meta Ads,DPA - Catalog Sales,Retargeting,18000,2024-01-01,2024-12-31,Europe,Active
+MET-07,Meta Ads,Lead Gen - Ebook Funnel,Acquisition,8000,2024-07-01,2024-12-31,North America,Active
+MET-08,Meta Ads,Stories - Flash Sale BFCM,Acquisition,16000,2024-11-01,2024-11-30,North America,Completed
+TTK-01,TikTok Ads,Spark Ads - UGC Creators,Acquisition,25000,2024-02-01,2024-12-31,North America,Active
+TTK-02,TikTok Ads,In-Feed - Broad Targeting,Brand Awareness,18000,2024-01-01,2024-12-31,LATAM,Active
+TTK-03,TikTok Ads,Hashtag Challenge - Summer,Brand Awareness,14000,2024-06-01,2024-08-31,Europe,Completed
+TTK-04,TikTok Ads,Collection Ads - Product Feed,Acquisition,12000,2024-03-15,2024-12-31,North America,Active
+TTK-05,TikTok Ads,Retargeting - Video Viewers,Retargeting,9000,2024-04-01,2024-12-31,APAC,Active
+TTK-06,TikTok Ads,TopView - Brand Takeover,Brand Awareness,20000,2024-11-15,2024-12-15,North America,Completed
+TTK-07,TikTok Ads,In-Feed - LATAM Mobile Heavy,Acquisition,11000,2024-01-01,2024-12-31,LATAM,Active
+TTK-08,TikTok Ads,Spark Ads - Micro Influencers,Acquisition,8000,2024-09-01,2024-12-31,Europe,Active
+EML-01,Email Marketing,Welcome Series - Automation,Acquisition,6000,2024-01-01,2024-12-31,North America,Active
+EML-02,Email Marketing,Weekly Newsletter - Promo,Retention,5000,2024-01-01,2024-12-31,Europe,Active
+EML-03,Email Marketing,Abandoned Cart - 3 Step,Retargeting,4000,2024-01-01,2024-12-31,North America,Active
+EML-04,Email Marketing,VIP - High Value Segment,Retention,3500,2024-02-01,2024-12-31,North America,Active
+EML-05,Email Marketing,Re-engagement - Winback,Retention,3000,2024-03-01,2024-12-31,Europe,Active
+EML-06,Email Marketing,BFCM - Mega Sale Sequence,Acquisition,8000,2024-11-01,2024-12-31,North America,Completed
+EML-07,Email Marketing,Post-Purchase Upsell,Retention,2500,2024-04-01,2024-12-31,APAC,Active
+EML-08,Email Marketing,LATAM - Localized Promo,Acquisition,3000,2024-05-01,2024-11-30,LATAM,Paused
