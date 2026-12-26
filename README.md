@@ -7,6 +7,8 @@
 ![Plotly](https://img.shields.io/badge/Plotly-Dash-3F4F75?logo=plotly)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
+![Marketing dashboard with spend, revenue, conversions and ROAS by channel](docs/dashboard.png)
+
 ---
 
 ## 1. Business Problem
